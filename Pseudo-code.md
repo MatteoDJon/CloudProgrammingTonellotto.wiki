@@ -2,17 +2,17 @@ We will write a program to perform the k-means algorithm. The map and reduce fun
 
 **Algorithm 1**: The Map Function
 
-1 for each centroid in centroids
-      compute the distance between the point and the centroid
-      update the minDistance and clusterMinDistance if needed
+1 for each centroid in centroids<n>
+      compute the distance between the point and the centroid<n>
+      update the minDistance and clusterMinDistance if needed<n>
 
 return (key,value) pair which key is the clusterMinDistance and the value a couple (point,1)
 
 **Algorithm 2**: The Reduce Function
 
-1 for each key(clusterId)
-      sum up all its point, component by component
-      sum up all its 1, obtaining the number of points assigned to the cluster
+1 for each key(clusterId)<n>
+      sum up all its point, component by component<n>
+      sum up all its 1, obtaining the number of points assigned to the cluster<n>
 
 return (clusterId,(sumPoints,numberPoints))
 
