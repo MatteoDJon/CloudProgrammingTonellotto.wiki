@@ -9,4 +9,4 @@ Welcome to the CloudProgrammingTonellotto wiki!
    * [Uniform Sampling](https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Uniform-Sampling)
    * [Combiner](https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Combiner)
 4. [Spark](https://github.com/MatteoDJon/CloudProgrammingTonellotto/tree/master/kmeansSpark)
-   * [Spark Implementation] (https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Spark-Implementation)
+   * [Spark Implementation](https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Spark-Implementation)
