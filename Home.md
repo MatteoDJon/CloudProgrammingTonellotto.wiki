@@ -10,3 +10,7 @@ Welcome to the CloudProgrammingTonellotto wiki!
    * [Combiner](https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Combiner)
 4. [Spark](https://github.com/MatteoDJon/CloudProgrammingTonellotto/tree/master/kmeansSpark)
    * [Spark Implementation](https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Spark-Implementation)
+
+5. [Performance]
+   * [Hadoop Performance](https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Hadoop-Performance)
+   * [Spark Performance](https://github.com/MatteoDJon/CloudProgrammingTonellotto/wiki/Spark-Performance)
