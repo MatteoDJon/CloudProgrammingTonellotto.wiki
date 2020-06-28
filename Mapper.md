@@ -87,7 +87,7 @@ public static class KMeansMapper extends Mapper<Object, Text, IntWritable, Writa
 **Setup**
 
 In the Setup function the Mapper will read all the necessary informations in order to be able to properly execute the map logic.
-First, it will ready from the context the values d, the established dimension of all the points, and k, the number of cluster the application has to find, and finally the outputName, the path where the cache, containing a file with a list of the actual centroids, has been allocated. 
+First, it will ready from the context the values d, the established dimension of all the points, k, the number of cluster the application has to find, and the outputName, the path where the cache, containing a file with a list of the actual centroids, has been allocated. 
 Then it will open the cache and read the file line by line allocating for each one of them an instance of the class Point, collected all together into a list for later use.
 
 **Map**
