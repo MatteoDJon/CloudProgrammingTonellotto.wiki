@@ -1,4 +1,4 @@
-# Code
+# Codehttps://drive.google.com/file/d/1anjvGfCfNP7ZTudOsazf4uyaECgSaHd9/view?usp=sharing
 
 ```
 public static class KMeansMapper extends Mapper<Object, Text, IntWritable, WritableWrapper> {
@@ -83,3 +83,16 @@ public static class KMeansMapper extends Mapper<Object, Text, IntWritable, Writa
 ```
 
 # Explanation
+
+**Setup**
+
+In the Setup function the Mapper will read all the necessary informations in order to be able to properly execute the map logic.
+First, it will ready from the context the values d, the established dimension of all the points, and k, the number of cluster the application has to find, and finally the outputName, the path where the cache, containing a file with a list of the actual centroids, has been allocated. 
+Then it will open the cache and read the file line by line allocating for each one of them an instance of the class Point, collected all together into a list for later use.
+
+**Map**
+
+The goal of the Map function is to assign each point to the cluster whose centroid has the minimal distance to the point.
+The Map function will receive as an input a line containing all the values forming a point and by using such string representation it will instantiate it.
+Then, for each centroid contained in the list created and filled in the Setup, it will compute the distance between the point and the centroid: if such distance is less then the shorter distance computed so far, the minimum distance and the actual assigment to a cluster will be updated.
+At the end of the for the mapper will emit a key-value pair, whose key is an IntWritable of the clusterId to which the point has been assigned, and as value the Point with the count setted to 1
