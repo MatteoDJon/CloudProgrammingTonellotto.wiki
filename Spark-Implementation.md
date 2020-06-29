@@ -126,4 +126,5 @@ if __name__ == "__main__":
 
 The Spark implementation consists only in the main, a Point.py file added to the SparkContext,containing the python representation of a point with the functionalities associated to it, and a set of general functions.
 First, in the main it will be read, from the command line, the number of cluster and supposed dimension of the points, and from a dedicated file, using the .textFile, all the lines containing the strings with all the components of each point, stored into an rdd.
+To this rdd it is applied first a .takeS 
 
