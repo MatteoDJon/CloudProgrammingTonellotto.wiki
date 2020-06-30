@@ -97,3 +97,21 @@ class UniformSampling {
 ```
 
 # Explanation
+
+The UniformSampling class has the purpose of returning a single point randomly and uniformly selected from all the points. The createUniformSamplingJob will be called for k time through the .getRandomCentroids by the Driver, therefore obtaining all the k initial centroids.
+The job consists in 
+* Map operation: this operation will emit as many key-value pairs as the number of stream desired, having as key a value between 0 and numStream and as key the string representation of a point passed as argument of the function
+* Combiner operation: the combiner will receive as input all the point representations, with the same key, emitted by a mapper working on a single output stream. It will randomly through the .selectUniformSample just one of the points representation,emitted as output together with the input key
+* Reducer operation:  the reducer will execute the same operation of the combiner, namely an uniform selection from all the point representation with the same key passed as argument, and emit a key-value pair whose key is just a NullWritable because the key doesn't matter in this case and as value the selected representation that from now on will be part of the initial centroids 
+
+# Execution example
+
+Mapper 1 output: key:0, value: 1,2,3,4,5
+Mapper 2 output: key:0, value: 5,6,8,9,1
+Mapper 3 output: key:0, value: 4,2,1,2,3
+
+Combiner 1 output: key:0, value:2 
+Combiner 2 output: key:0, value:8
+Combiner 3 output: key:0, value:4
+
+Reducer output: key:0, value:8->centroid
