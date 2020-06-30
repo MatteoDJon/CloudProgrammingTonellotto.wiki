@@ -106,12 +106,12 @@ The job consists in
 
 # Execution example
 
-Mapper 1 output: key:0, value: 1,2,3,4,5 <br>
-Mapper 2 output: key:0, value: 5,6,8,9,1 <br>
-Mapper 3 output: key:0, value: 4,2,1,2,3 <br>
+_Mapper 1 output_: key:0, value: 1,2,3,4,5 <br>
+_Mapper 2 output_: key:0, value: 5,6,8,9,1 <br>
+_Mapper 3 output_: key:0, value: 4,2,1,2,3 <br>
 
-Combiner 1 output: key:0, value:2 <br>
-Combiner 2 output: key:0, value:8 <br>
-Combiner 3 output: key:0, value:4 <br>
+_Combiner 1 output_: key:0, value:2 <br>
+_Combiner 2 output_: key:0, value:8 <br>
+_Combiner 3 output_: key:0, value:4 <br>
 
-Reducer output: key:0, value:8->centroid <br>
+_Reducer output_: key:0, value:8->centroid <br>
