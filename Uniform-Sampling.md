@@ -106,7 +106,7 @@ The job consists in
 
 # Execution example
 
-Mapper 1 output: key:0, value: 1,2,3,4,5
+Mapper 1 output: key:0, value: 1,2,3,4,5 <br>
 Mapper 2 output: key:0, value: 5,6,8,9,1
 Mapper 3 output: key:0, value: 4,2,1,2,3
 
