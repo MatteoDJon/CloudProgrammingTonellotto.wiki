@@ -92,7 +92,7 @@ Then it will open the cache and read the file line by line allocating for each o
 
 **Map**
 
-The goal of the Map function is to assign each point to the cluster whose centroid has the minimal distance to the point. <b>
+The goal of the Map function is to assign each point to the cluster whose centroid has the minimal distance to the point. <br>
 The Map function will receive as an input a line containing all the values forming a point and by using such string representation it will instantiate it. <br>
 Then, for each centroid contained in the list created and filled in the Setup, it will compute the distance between the point and the centroid: if such distance is less then the shorter distance computed so far, the minimum distance and the actual assigment to a cluster will be updated. <br>
 At the end of the for the mapper will emit a key-value pair, whose key is an IntWritable of the clusterId to which the point has been assigned, and as value the Point with the count setted to 1
