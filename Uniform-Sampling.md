@@ -114,4 +114,4 @@ _Combiner 1 output_: key:0, value:2 <br>
 _Combiner 2 output_: key:0, value:8 <br>
 _Combiner 3 output_: key:0, value:4 <br>
 
-_Reducer output_: key:0, value:8->centroid <br>
+_Reducer output_: key:0, value:4->centroid <br>
