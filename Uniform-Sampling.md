@@ -98,20 +98,21 @@ class UniformSampling {
 
 # Explanation
 
-The UniformSampling class has the purpose of returning a single point randomly and uniformly selected from all the points. The createUniformSamplingJob will be called for k time by the .getRandomCentroids in the Driver, therefore obtaining all the k initial centroids. <br>
+The UniformSampling class has the purpose of returning a single point randomly and uniformly selected from all the points. The createUniformSamplingJob will be called k times by the .getRandomCentroids in the Driver, therefore obtaining all the k initial centroids. <br>
 The job consists in :
-* Map operation: this operation will emit as many key-value pairs as the number of stream desired, having as key a value between 0 and numStream and as value the string representation of the point passed as argument of the function
-* Combiner operation: the combiner will receive as input all the point representations, with the same key, emitted by a mapper working on a single input stream. It will randomly select through the .selectUniformSample just one of the points representation and emit ot as output together with the input key
-* Reducer operation:  the reducer will execute the same operation of the combiner, namely an uniform selection from all the point representation with the same key passed as argument, and emit a key-value pair whose key is just a NullWritable because the key doesn't matter in this case and as value the selected representation that from now on will be part of the initial centroids 
+* Map operation: this operation will emit as many key-value pairs as the number of stream desired (expressed by the "uniformSampling.nStreams" parameter, in the driver is set equal to 1), having as key a value between 0 and numStream-1 and as value the string representation of the point passed as argument of the function;
+* Combiner operation: the combiner will receive as input all the point representations, emitted with a key by the mapper, and therefore working on a single stream. It will randomly select through the .selectUniformSample just one of the points and emit it as output together with the input key;
+* Reducer operation: the reducer will execute the same operation of the combiner, namely an uniform selection from all the point representations with the same key passed as argument, and emit a key-value pair whose key is just a NullWritable because the key doesn't matter in this case and as value the selected representation that from now on will be part of the initial centroids.
 
 # Execution example
+For brevity we consider only a number as value and not a point (the idea is the same)
 
-_Mapper 1 output_: key:0, value: 1,2,3,4,5 <br>
-_Mapper 2 output_: key:0, value: 5,6,8,9,1 <br>
-_Mapper 3 output_: key:0, value: 4,2,1,2,3 <br>
+_Mapper 1 output_: (0,1), (0,2), (0,3), (0,4), (0,5), ... <br>
+_Mapper 2 output_: (0,5), (0,6), (0,8), (0,9), (0,1), ... <br>
+_Mapper 3 output_: (0,4), (0,2), (0,1), (0,2), (0,3), ... <br>
 
-_Combiner 1 output_: key:0, value:2 <br>
-_Combiner 2 output_: key:0, value:8 <br>
-_Combiner 3 output_: key:0, value:4 <br>
+_Combiner 1 output_: (0,2) <br>
+_Combiner 2 output_: (0,8) <br>
+_Combiner 3 output_: (0,4) <br>
 
-_Reducer output_: key:0, value:4->centroid <br>
+_Reducer output_: (null, 4) -> new centroid <br>
