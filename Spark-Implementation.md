@@ -128,7 +128,7 @@ if __name__ == "__main__":
             newCentroids[row[0]] = row[1]
         count += 1
 
-    currentTime = time.time() # to prevent FileAlreadyExistsException
+    currentTime = time.time()
     sc.parallelize([p.printPoint() for p in newCentroids], 1).saveAsTextFile(output_path)
     print("Tempo fine algoritmo: " + str(currentTime))
     print("Numero iterazioni: " + str(count) )
