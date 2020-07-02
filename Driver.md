@@ -274,7 +274,7 @@ public class Driver {
 
 The Driver is the core of the Hadoop implementation, containing the main that will be executed. <br>
 As input the main will read from command line the point dimension, number of clusters, the path for the input and the path for the output. <br>
-Initially by calling the .getRandomCentroids it will obtain as many centroids as the number of clusters, each one of them a result of a UniformSampling job created time after time in the function. This centroids will then be saved into the shared hadoop cache in order to be later accessed by the mappers.
+Initially by calling the .getRandomCentroids it will obtain as many centroids as the number of clusters, each one of them a result of a UniformSampling job created time after time in the function. This centroids will then be saved into the shared hadoop cache in order to be later accessed by the mappers.<br>
 The execution flow will now enter in a while from which it can get out if either the desired error is achieved or the maximum iteration reached. <br>
 Inside the while,at each iteration, it will be created a map-reduce job through the .createKMeansJob, which will save the new centroids into a dedicated directory. Such centroids will then be read through .readCentroidsFromOutput and compared with the older ones in order to obtain the new error. <br>
 At the exit of the while the final centroids will therofore by present in the latest file in the output directory.
