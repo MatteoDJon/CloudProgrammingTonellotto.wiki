@@ -4,9 +4,9 @@ We will write a program to perform the k-means algorithm. The map and reduce fun
 
 **1 for each centroid in centroids** <br/>
 _compute the distance between the point and the centroid_<br/>
-_update the minDistance and clusterMinDistance if needed_<br/>
+_update the minDistance and clusterIdMinDistance if needed_<br/>
 
-return (key,value) pair which key is the clusterMinDistance and the value a couple (point,1)
+return (key,value) pair which key is  the clusterIdMinDistance and the value a couple (point,1)
 
 # Algorithm 2: The Reduce Function
 
