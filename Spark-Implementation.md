@@ -139,7 +139,7 @@ if __name__ == "__main__":
 # Explanation
 
 The Spark implementation consists only in the main, a Point.py file added to the SparkContext, containing the python representation of a point with the functionalities associated to it, and a set of generic functions. <br>
-The input is given from the command line, and it consists of the number of clusters, the dimension of the points, the file which contains the string representation of the points, and the output file where the final centroids will be stored. <br>
+The input is given from the command line, and it consists of the number of clusters, the dimension of the points, the file which contains the string representation of the points, and the output directory where the final centroids will be stored. <br>
 The input file is transformed into an RDD via the .textFile method, containing each line of the file. To this RDD it is applied a .takeSample in order to obtain the initial centroids, and a .map to obtain an RDD with all the points stored inside (cached because it will be frequently used). Each element of both RDDs is an instance of the class Point.<br>
 The program will now start the kMeans algorithm, whose stop conditions consist in either reaching an error which is less than the minimum error desired to be achieved, or the maximum number of iterations allowed. <br>
 In the while:
@@ -148,4 +148,4 @@ In the while:
 * a .map on the reduceByKey output whose purpose is to call on the sum points the .getAverage that will return the new centroid of each cluster id;
 * reorder of the newCentroids obtained in order to be compared with the older ones.
 
-At the end of the while, the final centroids will be saved on hdfs with a .saveAsTextFile and the spark program will end. The output file can be accessed via the command `hadoop fs -cat {nameOfOutputFile}`
+At the end of the while, the final centroids will be saved on hdfs with a .saveAsTextFile and the spark program will end. The output file can be accessed via the command `hadoop fs -cat {nameOfOutputDir}/part-00000`
