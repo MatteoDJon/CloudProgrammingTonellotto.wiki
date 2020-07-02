@@ -40,7 +40,7 @@
 
 **Setup**
 
-On the contrary of the Mapper, the Setup function in the Reducer only have to read the point dimension from the context
+The Setup function in the Reducer only have to read the point dimension from the context.
 
 **Reduce**
 
