@@ -16,5 +16,5 @@ return (key,value) pair which key is  the clusterIdMinDistance and the value a c
 
 return (clusterId,(sumPoints,numberPoints))
 
-The map function will produce key, value pairs from the input data as it is described in Algorithm 1. The reduce function uses the output of the map function and performs the calculations and produces key,value pairs as described in Algorithm 2.
+The map function will produce key, value pairs from the input data as it is described in Algorithm 1. The reduce function uses the output of the map function, performs the calculations and produces key,value pairs as described in Algorithm 2.
 
